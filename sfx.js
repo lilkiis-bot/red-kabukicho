@@ -16,7 +16,7 @@ body.dev #sfxBar.on{display:flex}
 #sfxBar i{display:inline-block;width:24px;height:24px;border-radius:50%;border:2px solid #555;cursor:pointer}
 `;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
-const KEY='ep1-sfx5';const S=JSON.parse(localStorage.getItem(KEY)||'{}');const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+const KEY='ep1-sfx6';const S=JSON.parse(localStorage.getItem(KEY)||'{}');const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
 const dev=()=>document.body.classList.contains('dev');
 const bar=document.createElement('div');bar.id='sfxBar';
 bar.innerHTML=`<select class="ff">${FONTS.map(([n,v])=>`<option value='${v}'>${n}</option>`).join('')}</select><button data-a="sm">작게</button><button data-a="lg">크게</button><button data-a="rl">↺</button><button data-a="rr">↻</button>${COLORS.map(c=>`<i data-c="${c}" style="background:${c}"></i>`).join('')}<input type="color" class="col" title="색 고르기"><button data-a="rs">원래대로</button><button data-a="del">🗑</button><button data-a="x">✕</button>`;

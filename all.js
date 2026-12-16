@@ -30,7 +30,7 @@ x.addEventListener('click',async()=>{x.textContent='모으는 중…';
  const art={};for(const [f,v] of await allArt()){if(!v||!shown.has(f))continue;const d=await bake(f,v);if(d)art[f]=d}
  let t='변경사항 전체';const pk=window.__picks?window.__picks():[];if(pk.length)t+='\n\n고른 후보: '+pk.join(', ');if(star.length)t+='\n\n'+star.join('\n');const dl=Object.keys(del);if(dl.length)t+='\n\n삭제: '+dl.join(', ');
  if(Object.keys(bub).length)t+='\n\n말풍선 변경:\n'+JSON.stringify(bub);
- const sfx=J('ep1-sfx5');if(Object.keys(sfx).length)t+='\n\n효과음 변경:\n'+JSON.stringify(sfx);
+ const sfx=J('ep1-sfx6');if(Object.keys(sfx).length)t+='\n\n효과음 변경:\n'+JSON.stringify(sfx);
  const an=Object.keys(art);if(an.length)t+='\n\n그림 ('+an.join(', ')+'):\n'+JSON.stringify(art);
  const file=()=>{const b=new Blob([t],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='ep1-변경사항.txt';document.body.appendChild(a);a.click();a.remove()};
  const big=t.length>300000||an.length>0;if(big)file();
