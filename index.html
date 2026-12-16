@@ -479,8 +479,15 @@ body:not(.dev) .p.starred{outline:none}
 </main>
 <div class="bar">개발자 모드 · Esc 누르면 감상 모드<button id="onlyStar" type="button">★ <span id="sc">0</span>개만 보기</button><button id="cp" type="button">고른 번호·코멘트 복사</button></div>
 <script>
-document.querySelectorAll('.jt-t').forEach(el=>{let r=11;const rnd=()=>(r=(r*9301+49297)%233280)/233280;
- for(let n=0;n<6;n++){const s=document.createElement('span');s.className='drip';const w=2+rnd()*4;s.style.cssText=`--w:${w.toFixed(1)}px;--h:${(40+rnd()*150)|0}px;--x:${(18+rnd()*62).toFixed(0)}%;--y:${(95+rnd()*3).toFixed(0)}%;--d:${(2.5+rnd()*5).toFixed(1)}s`;el.appendChild(s)}});
+document.fonts.ready.then(()=>document.querySelectorAll('.jt-t').forEach(el=>{let r=11;const rnd=()=>(r=(r*9301+49297)%233280)/233280;
+ const cs=getComputedStyle(el),fs=parseFloat(cs.fontSize),lh=fs,W=el.clientWidth,H=el.clientHeight,txt=[...el.textContent.trim()];
+ const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d',{willReadFrequently:true});g.fillStyle='#000';g.font=`${cs.fontWeight} ${fs}px ${cs.fontFamily}`;g.textAlign='center';g.textBaseline='middle';
+ txt.forEach((ch,i)=>g.fillText(ch,W/2,i*lh+lh/2));const d=g.getImageData(0,0,W,H).data,ink=(x,y)=>d[(y*W+x)*4+3]>128;
+ const ends=[];for(let x=1;x<W-1;x+=1)for(let y=H-2;y>0;y--){if(ink(x,y)&&!ink(x,y+1)&&!ink(x,Math.min(H-1,y+6))){const gi=Math.floor(y/lh);ends.push({x,y,gi});}}
+ const last=ends.filter(e=>e.gi===txt.length-1&&e.y>(txt.length-1)*lh+lh*.6),other=ends.filter(e=>e.gi<txt.length-1&&e.y%lh>lh*.55);
+ const take=(a,n,gap)=>{const o=[];for(let t=0;t<300&&o.length<n&&a.length;t++){const e=a[(rnd()*a.length)|0];if(o.every(q=>Math.abs(q.x-e.x)>gap||q.gi!==e.gi))o.push(e)}return o};
+ [...take(last,6,W*.09),...take(other,3,W*.2)].forEach(e=>{const s=document.createElement('span');s.className='drip';const w=2+rnd()*4,big=e.gi===txt.length-1;
+  s.style.cssText=`--w:${w.toFixed(1)}px;--h:${(big?50+rnd()*150:15+rnd()*35)|0}px;--x:${(e.x-w/2).toFixed(1)}px;--y:${(e.y-3).toFixed(1)}px;--d:${(2.5+rnd()*5).toFixed(1)}s`;el.appendChild(s)})}));
 
 const pick={};
 document.querySelectorAll('img.cand').forEach(im=>{const L=im.dataset.list.split(',');im.src='img/'+L[0]});
