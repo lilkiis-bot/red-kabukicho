@@ -23,7 +23,7 @@ async function bake(file,v){const a=Object.assign({},DEF,v.adj||{});const same=a
  if(v.draw){const u=URL.createObjectURL(v.draw);const o=await load(u);URL.revokeObjectURL(u);if(o)c.drawImage(o,0,0,W,H)}
  return t.toDataURL('image/jpeg',.88)}
 x.addEventListener('click',async()=>{x.textContent='모으는 중…';
- const notes=J('ep1-notes'),del=J('ep1-del6'),bub=J('ep1-bub11');
+ const notes=J('ep1-notes'),del=J('ep1-del6'),bub=J('ep1-bub12');
  const keys=[...document.querySelectorAll('img.cand')].map(im=>im.dataset.k);
  const star=keys.filter(k=>notes[k]&&notes[k].s).map(k=>'★'+k+': '+(notes[k].c||'').trim());
  const shown=new Set([...document.querySelectorAll('img.cand')].map(im=>decodeURIComponent((im.getAttribute('src')||'').split('/').pop())));
