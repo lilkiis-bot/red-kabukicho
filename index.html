@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>赤い歌舞伎町 1화 앞부분 시안</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Yuji+Boku&family=Gowun+Dodum&family=Nanum+Gothic:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--red:#e3243b}
+*{box-sizing:border-box}
+body{touch-action:manipulation;margin:0;background:#07060a;color:#eee;font:16px/1.5 "Nanum Gothic",sans-serif;overflow-x:clip}
+.strip{max-width:720px;margin:0 auto;padding-bottom:160px;container-type:inline-size}
+.p{position:relative;margin:0 auto 40px;width:100%}
+.p img{display:block;width:100%;height:auto}
+.p.inset{width:86%}
+.p.small{width:72%}
+.g-short{margin-bottom:10px}.g-long{margin-bottom:220px}.g-xlong{margin-bottom:min(100vh,820px)}
+.black{background:#000;display:flex;align-items:center;justify-content:center}
+.white{background:#fff;display:flex;align-items:center;justify-content:center}
+.tall{aspect-ratio:9/16}.sq{aspect-ratio:3/2}
+/* bubbles */
+.b{position:absolute;max-width:62%;padding:14px 22px;background:#fff;color:#111;border:2px solid #111;border-radius:50%/46%;font:700 clamp(14px,3.6vw,18px)/1.45 "Nanum Gothic";text-align:center;word-break:keep-all;box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.b::after{content:"";position:absolute;width:16px;height:16px;background:#fff;border:2px solid #111;border-top:0;border-left:0;transform:rotate(45deg);bottom:-8px;left:var(--tx,40%)}
+.b.up::after{bottom:auto;top:-8px;transform:rotate(-135deg)}
+.b.think{border-style:dashed;border-radius:46%;font:400 clamp(14px,3.4vw,17px)/1.5 "Gowun Dodum";background:rgba(255,255,255,.93)}
+.b.think::after{width:10px;height:10px;border-radius:50%;border:2px dashed #111;bottom:-18px;transform:none}
+.sfx{position:absolute;font:400 7.5cqw/1 "Black Han Sans";color:var(--red);-webkit-text-stroke:1.5px #1a0508;paint-order:stroke fill;text-shadow:3px 3px 0 #1a0508;white-space:nowrap;transform:rotate(var(--r,-6deg))}
+.sfx.soft{font-size:3.33cqw;color:#ff9aa8;-webkit-text-stroke:0;text-shadow:0 0 10px rgba(0,0,0,.9)}
+.sfx.huge{font-size:13.9cqw}
+.black .sfx,.white .sfx{position:static}
+/* title */
+.jt{display:flex;flex-direction:column;align-items:center;gap:28px}
+.jt-t{position:relative;font:400 16.4cqw/1.08 "Yuji Boku",serif;writing-mode:vertical-rl;color:#9e0018;filter:url(#rough);text-shadow:0 0 18px rgba(150,0,20,.35),0 0 3px #2a0006}
+.drip{position:absolute;width:var(--w);height:var(--h);left:var(--x);top:var(--y);background:linear-gradient(#9e0018,#6d0010);border-radius:0 0 50% 50%/0 0 8px 8px;transform-origin:top;animation:drip var(--d) cubic-bezier(.5,0,.3,1) both}
+@keyframes drip{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.drip{animation:none}}
+.jt-sub{font:700 13px/1 "Nanum Gothic";letter-spacing:.5em;color:#6e5a60}
+.flash{animation:fl 1.2s ease-out both}
+@keyframes fl{0%{background:#fff}100%{background:#fff}}
+.cand{cursor:pointer;-webkit-tap-highlight-color:transparent}
+.badge{position:absolute;right:8px;bottom:8px;padding:4px 9px;border-radius:12px;background:rgba(0,0,0,.6);color:#ddd;font:700 12px/1 "Nanum Gothic";pointer-events:none}
+.bar{position:fixed;left:0;right:0;bottom:0;display:flex;gap:10px;justify-content:center;align-items:center;padding:10px;background:rgba(7,6,10,.92);border-top:1px solid #2a2230;font-size:13px;color:#aaa;z-index:5}
+.bar button{min-height:40px;padding:0 16px;border-radius:8px;border:1px solid #e3243b;background:#1a0b10;color:#ffd5db;font:700 14px "Nanum Gothic";cursor:pointer}
+.end{text-align:center;color:#6e6670;font-size:14px;margin-top:40px}
+.star{position:absolute;left:8px;top:8px;z-index:3;width:40px;height:40px;border-radius:50%;border:1px solid #555;background:rgba(0,0,0,.6);color:#888;font-size:20px;line-height:1;cursor:pointer}
+.star.on{color:#ffd34d;border-color:#ffd34d;background:rgba(40,30,0,.8)}
+.note{display:none;width:100%;margin:-30px auto 40px;box-sizing:border-box}
+.note.on{display:block}
+.note textarea{width:100%;box-sizing:border-box;min-height:64px;padding:10px;border-radius:8px;border:1px solid #ffd34d;background:#14120a;color:#f3eccc;font:14px/1.5 "Nanum Gothic";resize:vertical}
+.p.starred{outline:3px solid #ffd34d;outline-offset:-3px}
+#onlyStar.on{background:#3a2e00;border-color:#ffd34d;color:#ffe9a0}
+body.only main>*:not(.starred):not(.note.on){display:none}
+.del{position:absolute;right:8px;top:8px;z-index:3;width:40px;height:40px;border-radius:50%;border:1px solid #555;background:rgba(0,0,0,.6);color:#ccc;font-size:18px;line-height:1;cursor:pointer}
+.p.gone{display:none}
+.gonebar{display:flex;justify-content:space-between;align-items:center;margin:0 auto 24px;padding:8px 12px;border:1px dashed #553;border-radius:8px;color:#888;font-size:13px}
+.gonebar button{min-height:36px;padding:0 12px;border-radius:6px;border:1px solid #666;background:#111;color:#ddd;cursor:pointer}
+body:not(.dev) .badge,body:not(.dev) .star,body:not(.dev) .del,body:not(.dev) .bar,body:not(.dev) .note,body:not(.dev) .gonebar{display:none!important}
+body:not(.dev) .cand{cursor:default}
+body:not(.dev) .p.starred{outline:none}
+.toast{position:fixed;left:50%;top:20px;transform:translateX(-50%);z-index:9;padding:8px 14px;border-radius:16px;background:rgba(0,0,0,.85);color:#fff;font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+.badge{display:none!important}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="3" seed="7"/><feDisplacementMap in="SourceGraphic" scale="7"/></filter></svg>
+<main class="strip">
+
+<section class="p black tall g-xlong" aria-label="제목">
+ <div class="jt"><div class="jt-t" role="img" aria-label="赤い歌舞伎町">赤い歌舞伎町</div><div class="jt-sub">Red Kabukichō</div></div>
+</section>
+
+<section class="p g-short"><img class="cand" data-k="OP1" data-list="OP1_1.jpg,OP1_2.jpg" src="img/OP1_1.jpg" alt="구름 위에서 내려다본 도쿄 야경, 아래쪽에 붉은 네온 덩어리"><span class="badge"></span></section>
+
+<section class="p"><img class="cand" data-k="OP1a" data-list="OP1a_2.jpg,OP1a_1.jpg" src="img/OP1a_2.jpg" alt="빌딩 옥상 끝에서 내려다본 가부키초 전경"><span class="badge"></span></section>
+
+<section class="p"><img class="cand" data-k="OP2" data-list="OP2_4.jpg,OP2_1.jpg" src="img/OP2_4.jpg" alt="젖은 바닥에서 올려다본 붉은 네온 아치와 인파"><span class="badge"></span><span class="sfx soft" style="left:38%;bottom:7%">딸랑딸랑</span></section>
+
+<section class="p inset g-short"><img class="cand" data-k="OP4" data-list="OP4_3.jpg,OP4_1.jpg" src="img/OP4_3.jpg" alt="넘어진 여자의 까진 무릎과 벗겨진 하이힐">
+ <div class="b" style="left:33.37%;top:26.57%">아앗...</div><span class="badge"></span></section>
+
+<section class="p"><img class="cand" data-k="OP5" data-list="OP5_1.jpg,OP5_2.jpg" src="img/OP5_1.jpg" alt="긴 검은 코트의 남자가 걸음을 멈춤, 손가락의 은반지"><span class="badge"></span><span class="sfx soft" style="left:52%;top:10%;color:#ffffff">하아..</span></section>
+
+<section class="p inset g-long"><img class="cand" data-k="OP6" data-list="OP6_1.jpg,OP6_2.jpg" src="img/OP6_1.jpg" alt="남자가 인파 속으로 걸어 사라짐"><span class="badge"></span></section>
+
+<section class="p black tall g-long" aria-label="검은 칸"></section>
+
+<section class="p"><img class="cand" data-k="C10" data-list="C10_2.jpg,C10_1.jpg" src="img/C10_2.jpg" alt="올려다본 붉은 네온 아치, 인파와 택시 행렬">
+ <div class="b" style="left:47.09%;top:56.37%;--s:0.701">여기 택시~</div><span class="badge"></span><span class="sfx" style="--r:4deg;position:absolute;left:37.56%;top:79.87%;color:#ff0000">빵—</span></section>
+
+<section class="p"><img class="cand" data-k="C11" data-list="C11_2.jpg,C11_1.jpg" src="img/C11_2.jpg" alt="횡단보도 앞에 혼자 선 카나타">
+ <div class="b mono" style="left:44.9%;top:15.98%">하... 피곤해</div><span class="badge"></span></section>
+
+<section class="p inset g-short"><img class="cand" data-k="C11a" data-list="C11a_9.jpg,C11a_10.jpg" src="img/C11a_9.jpg" alt="어깨끼리 부딪히는 클로즈업, 얼굴 없음"><span class="badge"></span><span class="sfx" style="--r:-10deg;position:absolute;left:55.42%;top:35.03%;color:#009dff">퍽</span></section>
+
+<section class="p inset"><img class="cand" data-k="C12" data-list="C12_1.jpg,C12_2.jpg" src="img/C12_1.jpg" alt="유이가 카나타 어깨를 치고 지나가다 멈춤"><span class="badge"></span>
+ <div class="b" style="left:43.72%;top:2.66%;--tx:70%">…앞 좀 보고 다녀.</div>
+ <div class="b" style="left:28.4%;top:-4.65%;--tx:30%">아, 죄송합니다.</div>
+</section>
+
+<section class="p inset"><img class="cand" data-k="C13" data-list="C13_4.jpg,C13_1.jpg" src="img/C13_4.jpg" alt="신호등만 보는 유이의 옆얼굴"><span class="badge"></span>
+ <div class="b mono" style="left:8.88%;top:73.86%;--s:1.061">내가 부딪친 건 아닌데...</div>
+</section>
+
+<section class="p g-short"><img class="cand" data-k="C15" data-list="C15_1.jpg,C15_2.jpg" src="img/C15_1.jpg" alt="두 사람이 동시에 횡단보도로 한 발 내딛음, 왼쪽 끝에 헤드라이트 빛"><span class="badge"></span></section>
+
+<section class="p white sq g-short" aria-label="하얀 빛"><span class="sfx huge" style="--r:-4deg;color:#ff0000">끼이이익——</span></section>
+
+<section class="p black small sq" aria-label="검은 칸"><span class="sfx" style="--r:-8deg;color:#ff0000">콰직.</span></section>
+
+<section class="p g-long"><img class="cand" data-k="C18" data-list="C18_1.jpg,C18_2.jpg" src="img/C18_1.jpg" alt="위에서 내려다본 사고 현장, 엎어진 카나타와 주저앉은 유이"><span class="badge"></span></section>
+
+<section class="p g-short"><img class="cand" data-k="C19" data-list="C19_1.jpg,C19_2.jpg" src="img/C19_1.jpg" alt="주저앉은 유이가 담담하게 자기 손바닥을 내려다봄"><span class="badge"></span></section>
+
+<section class="p small"><img class="cand" data-k="C20" data-list="C20_5.jpg,C20_6.jpg" src="img/C20_5.jpg" alt="젖은 아스팔트 위로 번지는 피 웅덩이, 네온이 비침"><span class="badge"></span><span class="sfx soft" style="position:absolute;left:30.33%;top:31.66%;color:#bd0000">똑… 똑…</span></section>
+
+<section class="p small g-short"><img class="cand" data-k="C21" data-list="C21_5.jpg,C21_6.jpg" src="img/C21_5.jpg" alt="유이 콧등이 미세하게 찡그려지고 침을 삼킴"><span class="badge"></span><span class="sfx soft" style="position:absolute;left:76.52%;top:85.07%;color:#ff0000">꿀꺽</span></section>
+
+<section class="p"><img class="cand" data-k="C22" data-list="C22_5.jpg,C22_6.jpg" src="img/C22_5.jpg" alt="사고 현장에 몰려든 사람들, 소리치는 남자"><span class="badge"></span>
+ <div class="b" style="left:21.1%;top:9.16%;--tx:60%;--s:0.92">구급차! 누가 구급차 좀!</div>
+</section>
+
+<section class="p inset g-long"><img class="cand" data-k="C23" data-list="C23_1.jpg,C23_2.jpg" src="img/C23_1.jpg" alt="흐려진 카나타 시야, 유이 신발 끝만 보임"><span class="badge"></span></section>
+
+<section class="p black tall g-long" aria-label="검은 여백"></section>
+
+<section class="p g-short"><img class="cand" data-k="C24" data-list="C24_5.jpg,C24_6.jpg" src="img/C24_5.jpg" alt="가부키초 거리에서 구급차에 실려가는 카나타"><span class="badge"></span><span class="sfx" style="left:5%;bottom:8%;--r:-4deg">삐뽀삐뽀</span></section>
+
+<section class="p "><img class="cand" data-k="C25" data-list="C25_3.jpg,C25_1.jpg" src="img/C25_3.jpg" alt="의료진의 장갑 낀 손과 혈액팩"><span class="badge"></span>
+ <div class="b" style="left:3%;top:3%">혈압 계속 떨어집니다.</div>
+ <div class="b" style="right:3%;top:22%;--tx:60%">Rh 마이너스예요. 재고 두 팩밖에 없어요.</div>
+ <div class="b" style="left:3%;bottom:14%">센터에 요청해. 몇 분 걸려?</div>
+ <div class="b" style="right:4%;bottom:3%;--tx:60%">…사십 분.</div>
+</section>
+
+<section class="p inset g-short"><img class="cand" data-k="C26" data-list="C26_4.jpg,C26_1.jpg" src="img/C26_4.jpg" alt="커튼 틈으로 보이는 유이, 무릎 소독을 받으며 대화를 들음"><span class="badge"></span></section>
+
+<section class="p g-short"><img class="cand" data-k="C27" data-list="C27_2.jpg,C27_1.jpg" src="img/C27_2.jpg" alt="유이 눈, 시선만 커튼 너머로"><span class="badge"></span></section>
+
+<section class="p small"><img class="cand" data-k="C28" data-list="C28_2.jpg,C28_1.jpg" src="img/C28_2.jpg" alt="시트를 움켜쥔 유이 손"><span class="badge"></span>
+ <div class="b mono" style="left:62.09%;top:37.47%;--s:1.135">…피는 피잖아.</div>
+</section>
+
+<section class="p "><img class="cand" data-k="C29" data-list="C29_3.jpg,C29_1.jpg" src="img/C29_3.jpg" alt="커튼을 걷고 일어서는 유이"><span class="badge"></span>
+ <div class="b" style="left:41.65%;top:1.45%">저 Rh 마이너스 O예요.</div>
+ <div class="b" style="left:-2%;top:35.2%;--tx:60%">네? 학생, 학생도 다친…</div>
+ <div class="b" style="left:30.37%;top:54.09%">그냥 해주세요. 사십 분이면 늦잖아요.</div>
+</section>
+
+<section class="p g-long"><img class="cand" data-k="C30" data-list="C30_1.jpg,C30_2.jpg" src="img/C30_1.jpg" alt="나란히 누운 두 침대, 유이 팔에서 카나타 팔로 이어진 관"><span class="badge"></span></section>
+
+<section class="p small"><img class="cand" data-k="C31" data-list="C31_1.jpg,C31_2.jpg" src="img/C31_1.jpg" alt="관 속 피가 카나타 팔로 들어가는 지점"><span class="badge"></span><span class="sfx soft" style="position:absolute;left:57.79%;top:38.13%;color:#ff0000">칙</span></section>
+
+<section class="p inset g-long"><img class="cand" data-k="C33" data-list="C33_3.jpg,C33_1.jpg" src="img/C33_3.jpg" alt="카나타 가슴 속, 심장 옆에 생긴 작은 붉은 점"><span class="badge"></span><span class="sfx soft" style="right:10%;bottom:12%;color:#5a1a22;font-size:14px">…둥</span></section>
+
+<section class="p black tall g-long" aria-label="검은 여백"></section>
+
+<section class="p inset"><img class="cand" data-k="C34" data-list="C34_1.jpg,C34_2.jpg" src="img/C34_1.jpg" alt="검정에서 흐릿하게 밝아지는 입원실 천장"><span class="badge"></span></section>
+
+<section class="p g-short"><img class="cand" data-k="C35" data-list="C35_3.jpg,C35_1.jpg" src="img/C35_3.jpg" alt="천천히 뜨이는 카나타 눈"><span class="badge"></span></section>
+
+
+<section class="p inset g-long"><img class="cand" data-k="C38" data-list="C38_1.jpg,C38_2.jpg" src="img/C38_1.jpg" alt="엄마를 보며 작게 숨을 내쉬는 카나타"><span class="badge"></span>
+ <div class="b think" style="left:35.25%;top:-9.61%">…뭐야, 병원인가?</div>
+</section>
+
+<section class="p "><img class="cand" data-k="C39" data-list="C39_5.jpg,C39_6.jpg" src="img/C39_5.jpg" alt="환자복 위로 보이는 미세한 떨림"><span class="badge"></span><span class="sfx huge" style="left:8%;top:20%">쿵.</span><span class="sfx" style="right:10%;bottom:18%;--r:4deg;font-size:4.72cqw">…둥.</span></section>
+
+<section class="p small g-short"><img class="cand" data-k="C40" data-list="C40_1.jpg,C40_2.jpg" src="img/C40_1.jpg" alt="표정이 굳은 카나타, 왼손을 가슴에"><span class="badge"></span></section>
+
+<section class="p inset"><img class="cand" data-k="C41" data-list="C41_1.jpg,C41_2.jpg" src="img/C41_1.jpg" alt="가슴에 얹은 손, 박동이 엇박으로 겹침"><span class="badge"></span><span class="sfx" style="font-size:3.89cqw;position:absolute;left:15.66%;top:17.59%;--z:1.322">쿵 …둥</span><span class="sfx" style="right:6%;top:38%;--r:5deg;font-size:6.11cqw">쿵 …둥</span><span class="sfx" style="--r:-8deg;font-size:10.28cqw;position:absolute;left:-2.41%;top:82.7%">쿵쿵 …둥둥</span></section>
+
+<section class="p small"><img class="cand" data-k="C42" data-list="C42_1.jpg,C42_2.jpg" src="img/C42_1.jpg" alt="두 겹으로 겹쳐 그려지는 심전도 파형">
+ <div class="b mono" style="left:40.97%;top:19.6%">심장소리가... 두번씩 들려</div><span class="badge"></span><span class="sfx soft" style="left:6%;bottom:8%;color:#8dff9e">삑삑, 삑, 삑삑</span></section>
+
+<section class="p g-long"><img class="cand" data-k="C43" data-list="C43_9.jpg,C43_5.jpg" src="img/C43_9.jpg" alt="모니터를 치는 간호사, 자는 척하는 카나타"><span class="badge"></span>
+ <div class="b think" style="left:10.32%;top:-3.49%;--tx:60%">또 고장이네…</div>
+</section>
+
+<section class="p small"><img class="cand" data-k="C44" data-list="C44_1.jpg,C44_2.jpg" src="img/C44_1.jpg" alt="말라 갈라진 카나타 입술과 목젖"><span class="badge"></span>
+ <div class="b mono" style="left:13.64%;top:56.79%;--s:1.074">목말라.</div>
+</section>
+
+<section class="p small g-short"><img class="cand" data-k="C45" data-list="C45_5.jpg,C45_6.jpg" src="img/C45_5.jpg" alt="물컵을 단숨에 비우는 카나타, 빈 컵 두 개"><span class="badge"></span>
+ <div class="b mono" style="left:5.26%;top:49.72%">…아니야. 이게 아니야.</div>
+</section>
+
+<section class="p g-long"><img class="cand" data-k="C46" data-list="C46_7.jpg,C46_9.jpg" src="img/C46_7.jpg" alt="문틈 아래 복도 불빛에 섞여 들어오는 옅은 붉은 김">
+ <div class="b mono" style="left:34.97%;top:40.22%">이 냄새는....</div><span class="badge"></span><span class="sfx soft" style="position:absolute;left:14.3%;top:83.59%;--z:1.15;color:#ff0000">스윽...</span></section>
+
+<section class="p g-short"><img class="cand" data-k="C47" data-list="C47_1.jpg,C47_2.jpg" src="img/C47_1.jpg" alt="문틈 아래 붉은 기가 진해지는 병실 문"><span class="badge"></span>
+ <div class="b" style="left:5.71%;top:25.29%;">출혈 심해요, 이쪽!</div>
+ <div class="b mono" style="left:54.82%;top:68.35%;--s:1.067">뭔가 끌러....</div>
+</section>
+
+<section class="p inset small"><img class="cand" data-k="C48" data-list="C48_2.jpg,C48_1.jpg" src="img/C48_2.jpg" alt="동공이 확 커진 카나타"><span class="badge"></span><span class="sfx" style="position:absolute;left:42.67%;top:56.02%;color:#ff0000">흐읍</span>
+</section>
+
+<section class="p g-long"><img class="cand" data-k="C49" data-list="C49_3.jpg,C49_1.jpg" src="img/C49_3.jpg" alt="붉게 일렁이는 병실"><span class="badge"></span><span class="sfx soft" style="left:6%;top:6%;color:#ff4d63">쿵 …둥</span><span class="sfx soft" style="right:6%;top:40%;color:#ff4d63">쿵 …둥</span><span class="sfx huge" style="left:-2%;bottom:4%;--r:-6deg">쿵쿵 …둥둥</span>
+</section>
+
+
+<section class="p inset"><img class="cand" data-k="C51" data-list="C51_6.jpg,C51_1.jpg" src="img/C51_6.jpg" alt="입을 막은 손, 손가락 사이 작은 구멍"><span class="badge"></span><span class="sfx soft" style="position:absolute;left:51.41%;top:40.3%;color:#c20000">찍...찍...찍....</span>
+</section>
+
+<section class="p "><img class="cand" data-k="C52" data-list="C52_2.jpg,C52_1.jpg" src="img/C52_2.jpg" alt="뒤척이는 엄마와 얼어붙은 카나타"><span class="badge"></span>
+ <div class="b" style="left:21.03%;top:3.67%">…카나타…</div>
+</section>
+
+
+<section class="p g-short"><img class="cand" data-k="C54" data-list="C54_5.jpg,C54_4.jpg" src="img/C54_5.jpg" alt="얼굴을 움켜쥔 카나타"><span class="badge"></span>
+ <div class="b think" style="left:54.81%;top:-5.5%">(안 돼.)</div>
+ <div class="b mono" style="left:17.09%;top:37.23%">(여기 있으면 안 돼.)</div>
+</section>
+
+
+<section class="p small g-short"><img class="cand" data-k="C57" data-list="C57_1.jpg,C57_2.jpg" src="img/C57_1.jpg" alt="엄마 쪽을 돌아보는 카나타"><span class="badge"></span>
+</section>
+
+<section class="p "><img class="cand" data-k="C56" data-list="C56_5.jpg,C56_4.jpg" src="img/C56_5.jpg" alt="창틀에 발을 올린 카나타"><span class="badge"></span><span class="sfx soft" style="left:5%;top:8%">휘이잉</span>
+</section>
+
+
+<section class="p inset"><img class="cand" data-k="C58a" data-list="C58a_5.jpg,C58a_1.jpg" src="img/C58a_5.jpg" alt="4층에서 떨어지는 카나타"><span class="badge"></span><span class="sfx huge" style="writing-mode:vertical-rl;position:absolute;left:24.51%;top:6.91%;color:#00ff91">주우우우욱</span>
+</section>
+
+<section class="p small"><img class="cand" data-k="C58b" data-list="C58b_6.jpg,C58b_5.jpg" src="img/C58b_6.jpg" alt="텅 빈 눈에 비친 붉은 네온"><span class="badge"></span>
+</section>
+
+<section class="p g-long"><img class="cand" data-k="C59" data-list="C59_1.jpg,C59_2.jpg" src="img/C59_1.jpg" alt="착지해 움푹 팬 아스팔트"><span class="badge"></span><span class="sfx huge" style="--r:-6deg;position:absolute;left:19.12%;top:65.52%;color:#ff0000">콰직</span>
+ <div class="b" style="left:49.03%;top:-8.21%">…어?</div>
+</section>
+
+<section class="p "><img class="cand" data-k="C60" data-list="C60_10.jpg,C60_9.jpg" src="img/C60_10.jpg" alt="캔을 떨어뜨리는 유이"><span class="badge"></span>
+ <div class="b" style="left:25.24%;top:-14.39%">…거짓말.</div>
+</section>
+
+<section class="p inset g-long"><img class="cand" data-k="C60a" data-list="C60a_9.jpg,C60a_5.jpg" src="img/C60a_9.jpg" alt="유이 팔의 수혈 반창고"><span class="badge"></span>
+ <div class="b" style="left:24.46%;top:-10.45%">설마….</div>
+</section>
+
+<section class="p small"><img class="cand" data-k="C61" data-list="C61_1.jpg,C61_2.jpg" src="img/C61_1.jpg" alt="네온 쪽으로 맨발로 달리는 카나타"><span class="badge"></span><span class="sfx" style="position:absolute;left:58.43%;top:77.04%;color:#ff0000">타다닥</span>
+</section>
+
+<section class="p small g-long"><img class="cand" data-k="C62" data-list="C62_1.jpg,C62_2.jpg" src="img/C62_1.jpg" alt="이를 악문 유이"><span class="badge"></span>
+ <div class="b" style="left:13.47%;top:5.5%">…아, 진짜.</div>
+</section>
+
+<section class="p black tall g-long" aria-label="검은 여백"></section>
+
+<section class="p g-short"><img class="cand" data-k="C63" data-list="C63_1.jpg,C63_2.jpg" src="img/C63_1.jpg" alt="손바닥이 찢긴 취객"><span class="badge"></span>
+ <div class="b" style="left:65.85%;top:35.94%;--s:0.87">아, 씨… 아파…</div>
+</section>
+
+<section class="p "><img class="cand" data-k="C64" data-list="C64_1.jpg,C64_2.jpg" src="img/C64_1.jpg" alt="골목 입구의 카나타"><span class="badge"></span><span class="sfx soft" style="position:absolute;left:46.86%;top:28.73%;color:#ff0000">쿵 …둥 쿵 …둥</span>
+</section>
+
+<section class="p small"><img class="cand" data-k="C65" data-list="C65_1.jpg,C65_2.jpg" src="img/C65_1.jpg" alt="떨어지는 피 한 방울"><span class="badge"></span><span class="sfx" style="position:absolute;left:70.44%;top:66.66%">똑.</span>
+</section>
+
+<section class="p small"><img class="cand" data-k="C66" data-list="C66_1.jpg,C66_2.jpg" src="img/C66_1.jpg" alt="저절로 내딛는 발"><span class="badge"></span>
+ <div class="b mono" style="left:69.92%;top:10.94%">(멈춰.)</div>
+ <div class="b mono" style="left:14.42%;top:59.04%">(멈춰야해.)</div>
+</section>
+
+
+<section class="p "><img class="cand" data-k="C68" data-list="C68_7.jpg,C68_5.jpg,C68_6.jpg,C68_8.jpg,C68_3.jpg" src="img/C68_7.jpg" alt="웃는 취객"><span class="badge"></span>
+ <div class="b" style="left:49%;top:9.71%;--tx:50%">뭐야 꼬맹이. 병원에서 도망쳤냐?</div>
+</section>
+
+<section class="p g-short"><img class="cand" data-k="C69" data-list="C69_5.jpg,C69_2.jpg" src="img/C69_5.jpg" alt="떨리는 눈동자, 손가락 사이 구멍"><span class="badge"></span>
+</section>
+
+<section class="p inset"><img class="cand" data-k="C69a" data-list="C69a_5.jpg,C69a_1.jpg" src="img/C69a_5.jpg" alt="손가락 사이 갈라지는 살갗">
+ <div class="b" style="left:47.9%;top:35.83%">엿이나 먹어 꼬맹아.</div><span class="badge"></span>
+</section>
+
+<section class="p "><img class="cand" data-k="C70" data-list="C70_9.jpg,C70_1.jpg" src="img/C70_9.jpg" alt="막아서는 유이"><span class="badge"></span><span class="sfx huge" style="left:44%;top:8%;color:#ff0000">탁!</span>
+</section>
+
+<section class="p "><img class="cand" data-k="C71" data-list="C71_10.jpg,C71_5.jpg" src="img/C71_10.jpg" alt="카나타를 밀어내는 유이"><span class="badge"></span>
+ <div class="b" style="left:31.92%;top:-6.29%">너 뭐하는거야?</div>
+</section>
+<section class="p "><img class="cand" data-k="C71b" data-list="C71b_13.jpg,C71b_11.jpg" src="img/C71b_13.jpg" alt="카나타 어깨 너머로 묻는 유이"><span class="badge"></span>
+ <div class="b" style="left:54.07%;top:-0.22%">너, 피가 먹고 싶어?</div>
+</section>
+
+<section class="p "><img class="cand" data-k="C71c" data-list="C71c_4.jpg,C71c_1.jpg" src="img/C71c_4.jpg" alt="눈을 피하며 대답하는 카나타"><span class="badge"></span>
+ <div class="b" style="left:29.43%;top:1.3%">나도 모르겠는데, 가만히 못 있겠어.</div>
+</section>
+
+<section class="p "><img class="cand" data-k="C71d" data-list="C71d_7.jpg,C71d_5.jpg" src="img/C71d_7.jpg" alt="카나타 앞을 막아선 유이"><span class="badge"></span>
+ <div class="b" style="left:40.16%;top:2.61%">일단 내 뒤에 있어.</div>
+</section>
+
+
+ 
+<section class="p black tall g-xlong" aria-label="빈 여백"></section>
+
+<section class="p inset"><img class="cand" data-k="C72a" data-list="C72a_3.jpg,C72a_1.jpg" src="img/C72a_3.jpg" alt="고개 그늘 속 붉게 가늘어진 동공"><span class="badge"></span><span class="sfx soft" style="right:8%;bottom:8%;color:#ff4d63;font-size:16px">…둥</span>
+</section>
+
+<section class="p g-long"><img class="cand" data-k="C73" data-list="C73_11.jpg,C73_10.jpg" src="img/C73_11.jpg" alt="어깨를 무는 카나타"><span class="badge"></span><span class="sfx huge" style="left:4%;bottom:8%;--r:-8deg;color:#e3243b">콰득</span>
+</section>
+
+<section class="p black tall g-long" aria-label="검은 여백"></section>
+
+<section class="p small"><img class="cand" data-k="C74" data-list="C74_6.jpg,C74_5.jpg" src="img/C74_6.jpg" alt="유이"><span class="badge"></span>
+ <div class="b" style="left:43.48%;top:3.9%">...이 멍청아</div>
+</section>
+
+<section class="p inset small"><img class="cand" data-k="C75" data-list="C75_1.jpg,C75_2.jpg" src="img/C75_1.jpg" alt="눈이 커지는 카나타"><span class="badge"></span><span class="sfx" style="right:6%;bottom:6%">꿀꺽 …</span>
+</section>
+
+<section class="p "><img class="cand" data-k="C76" data-list="C76_3.jpg,C76_1.jpg" src="img/C76_3.jpg" alt="휘청이는 카나타"><span class="badge"></span><span class="sfx huge" style="right:6%;top:8%;color:#ff0000">우웁</span>
+</section>
+
+
+
+
+<section class="p black tall g-xlong" aria-label="폭발 직전 정적"></section>
+
+<section class="p "><img class="cand" data-k="C79" data-list="C79_9.jpg,C79_5.jpg" src="img/C79_9.jpg" alt="사방으로 뿜어지는 피 줄기"><span class="badge"></span><span class="sfx huge" style="left:-2%;top:6%;color:#ff0000">푸슈슈슈슉——</span><span class="sfx" style="right:4%;bottom:6%">콰지직 쨍그랑</span>
+</section>
+
+<section class="p "><img class="cand" data-k="C80" data-list="C80_1.jpg,C80_2.jpg" src="img/C80_1.jpg" alt="터지는 네온과 박살 난 차 유리"><span class="badge"></span>
+ <div class="b" style="left:8.55%;top:45.39%">괴, 괴물이…!</div>
+</section>
+
+<section class="p g-long"><img class="cand" data-k="C80b" data-list="C80b_1.jpg,C80b_2.jpg,C80b_3.jpg,C80b_4.jpg" src="img/C80b_1.jpg" alt="위에서 본, 둘을 둘러싼 사람들"><span class="badge"></span>
+ <div class="b" style="left:22.34%;top:-1.43%;--s:0.603">보는 눈이 너무 많아..</div>
+</section>
+
+<section class="p small"><img class="cand" data-k="C80c" data-list="C80c_1.jpg,C80c_2.jpg,C80c_3.jpg,C80c_4.jpg" src="img/C80c_1.jpg" alt="유이 얼굴"><span class="badge"></span>
+ <div class="b" style="left:35.71%;top:-18.13%">안되겠네.</div>
+</section>
+
+<section class="p "><img class="cand" data-k="C81" data-list="C81_5.jpg,C81_6.jpg,C81_7.jpg,C81_8.jpg,C81_4.jpg" src="img/C81_5.jpg" alt="몸을 웅크려 막는 유이"><span class="badge"></span><span class="sfx" style="right:6%;top:8%;color:#ff4d63">촤악</span>
+</section>
+
+<section class="p small"><img class="cand" data-k="C82" data-list="C82_6.jpg,C82_5.jpg,C82_7.jpg,C82_8.jpg,C82_1.jpg" src="img/C82_6.jpg" alt="휴대폰으로 찍는 사람들"><span class="badge"></span>
+ <div class="b" style="left:3%;top:4%;--s:0.69">당장 신고해...!!!</div>
+ <div class="b" style="left:69.98%;top:0.42%">경찰 불러!</div>
+</section>
+
+<section class="p g-short"><img class="cand" data-k="C83" data-list="C83_1.jpg,C83_2.jpg" src="img/C83_1.jpg" alt="피투성이로 우는 카나타"><span class="badge"></span>
+ <div class="b" style="left:47.95%;top:-0.08%">멈춰… 멈춰, 제발…</div>
+</section>
+
+<section class="p g-long"><img class="cand" data-k="C84" data-list="C84_5.jpg,C84_6.jpg,C84_7.jpg,C84_8.jpg,C84_4.jpg" src="img/C84_5.jpg" alt="골목 벽을 쓰는 경광등 빛"><span class="badge"></span><span class="sfx soft" style="left:5%;top:8%">위이잉— 위이잉—</span>
+</section>
+
+<section class="p "><img class="cand" data-k="C85" data-list="C85_2.jpg,C85_1.jpg" src="img/C85_2.jpg" alt="순찰차와 경찰"><span class="badge"></span>
+ <div class="b" style="left:41.1%;top:3.58%">손 들어! 엎드려!</div><span class="sfx" style="right:6%;bottom:8%">철컥</span>
+</section>
+
+<section class="p small"><img class="cand" data-k="C86" data-list="C86_9.jpg,C86_6.jpg" src="img/C86_9.jpg" alt="무릎 꿇은 카나타"><span class="badge"></span><span class="sfx soft" style="right:6%;top:8%;color:#ff4d63">푸슛… 푸슛…</span>
+</section>
+
+<section class="p "><img class="cand" data-k="C87" data-list="C87_9.jpg,C87_6.jpg" src="img/C87_9.jpg" alt="팔을 벌리고 막아선 유이">
+ <div class="b" style="left:38.06%;top:-8.07%">넌 뒤에 있어.</div><span class="badge"></span>
+</section>
+
+<section class="p inset small"><img class="cand" data-k="C88" data-list="C88_5.jpg,C88_4.jpg" src="img/C88_5.jpg" alt="방아쇠에 걸린 손가락"><span class="badge"></span>
+ <div class="b" style="left:73.8%;top:8.61%">비켜!</div>
+</section>
+
+<section class="p black tall g-long" aria-label="검은 칸"><span class="sfx soft" style="font-size:22px;color:#7fd6ff">저벅.</span></section>
+
+<section class="p g-long"><img class="cand" data-k="C89b" data-list="C89b_2.jpg,C89b_1.jpg" src="img/C89b_2.jpg" alt="하나씩 꺼지는 헤드라이트"><span class="badge"></span>
+ <span class="sfx" style="position:absolute;left:33.4%;top:68.73%;color:#ff0000">위용위용-</span>
+</section>
+
+<section class="p g-long"><img class="cand" data-k="C90" data-list="C90_1.jpg,C90_2.jpg" src="img/C90_1.jpg" alt="역광 속 은발의 남자"><span class="badge"></span>
+ <div class="b" style="left:18.72%;top:59.37%;--tx:50%">…딸 냄새가 나서 왔더니.</div>
+</section>
+
+<section class="p small"><img class="cand" data-k="C91" data-list="C91_1.jpg,C91_2.jpg" src="img/C91_1.jpg" alt="눈이 떨리는 유이"><span class="badge"></span>
+ <div class="b" style="left:32.39%;top:-5.8%">…아빠.</div>
+</section>
+
+<section class="p "><img class="cand" data-k="C92" data-list="C92_1.jpg,C92_2.jpg" src="img/C92_1.jpg" alt="카나타를 보는 유이 아빠"><span class="badge"></span>
+ <div class="b" style="left:18.92%;top:-8.75%">어디서 나온 놈이야, 저건.</div>
+</section>
+
+<section class="p g-short"><img class="cand" data-k="C93" data-list="C93_2.jpg,C93_1.jpg" src="img/C93_2.jpg" alt="달려드는 경찰 둘"><span class="badge"></span>
+ <div class="b" style="left:16.75%;top:0.39%">당신도 손 들어!</div>
+ <div class="b" style="left:56.8%;top:-2.08%">다 죽여버리기 전에!</div>
+</section>
+
+<section class="p "><img class="cand" data-k="C94" data-list="C94_2.jpg,C94_1.jpg" src="img/C94_2.jpg" alt="찢어지는 등판"><span class="badge"></span><span class="sfx" style="right:6%;top:8%;color:#ff0000">찌익</span>
+</section>
+
+<section class="p inset"><img class="cand" data-k="C94a" data-list="C94a_5.jpg,C94a_1.jpg" src="img/C94a_5.jpg" alt="척추를 따라 열리는 구멍"><span class="badge"></span><span class="sfx" style="position:absolute;left:34.13%;top:26.64%;color:#ff0000">쩌억</span>
+</section>
+
+<section class="p g-long"><img class="cand" data-k="C95" data-list="C95_1.jpg,C95_2.jpg" src="img/C95_1.jpg" alt="피 날개와 검붉은 벽"><span class="badge"></span><span class="sfx huge" style="left:-2%;top:4%;color:#ff0000">쿠우우웅</span><span class="sfx" style="right:6%;bottom:6%;color:#ff0000">콰직</span>
+</section>
+
+<section class="p small"><img class="cand" data-k="C96" data-list="C96_2.jpg,C96_1.jpg" src="img/C96_2.jpg" alt="금 간 방패 뒤 놀란 경찰">
+ <div class="b" style="left:39.67%;top:14.62%">말도 안돼...</div><span class="badge"></span>
+</section>
+
+<section class="p "><img class="cand" data-k="C97" data-list="C97_5.jpg,C97_6.jpg,C97_7.jpg,C97_8.jpg,C97_3.jpg" src="img/C97_5.jpg" alt="피 가지가 총알을 받아냄"><span class="badge"></span><span class="sfx" style="left:5%;top:6%">탕! 탕!</span><span class="sfx soft" style="right:6%;bottom:8%">칭, 칭</span>
+</section>
+
+<section class="p g-short"><img class="cand" data-k="C97a" data-list="C97a_4.jpg,C97a_1.jpg" src="img/C97a_4.jpg" alt="공중에 멈춘 총알"><span class="badge"></span><span class="sfx soft" style="right:8%;bottom:10%">…칭.</span>
+</section>
+
+<section class="p small"><img class="cand" data-k="C98" data-list="C98_4.jpg,C98_1.jpg" src="img/C98_4.jpg" alt="창문마다 휴대폰 불빛"><span class="badge"></span>
+ <div class="b think" style="left:31.69%;top:36.74%">(…다 찍혔군.)</div>
+</section>
+
+<section class="p inset small"><img class="cand" data-k="C99" data-list="C99_4.jpg,C99_1.jpg" src="img/C99_4.jpg" alt="목 옆에서 터지는 핏줄">
+ <div class="b" style="left:26.16%;top:-11.36%">아무래도 안되겠어.</div><span class="badge"></span>
+</section>
+
+<section class="p "><img class="cand" data-k="C100" data-list="C100_2.jpg,C100_1.jpg" src="img/C100_2.jpg" alt="유이에게 말하는 유이 아빠"><span class="badge"></span>
+ <div class="b" style="left:16.29%;top:-15.06%">데리고 가.</div>
+ <div class="b" style="left:64.19%;top:2.61%">아빠는?</div>
+ <div class="b" style="left:25.02%;top:33.19%">누군가는 가야해.</div>
+</section>
+
+<section class="p small"><img class="cand" data-k="C101" data-list="C101_1.jpg,C101_2.jpg" src="img/C101_1.jpg" alt="입술을 깨문 유이"><span class="badge"></span>
+ <div class="b" style="left:53.82%;top:-2.63%">…싫어.</div>
+</section>
+
+<section class="p g-short"><img class="cand" data-k="C102" data-list="C102_3.jpg,C102_1.jpg" src="img/C102_3.jpg" alt="처음으로 유이를 돌아보는 아빠"><span class="badge"></span>
+ <div class="b" style="left:16.54%;top:-0.52%">유이.</div>
+</section>
+
+<section class="p black tall g-long" aria-label="검은 여백"></section>
+
+<section class="p "><img class="cand" data-k="C103" data-list="C103_2.jpg,C103_1.jpg" src="img/C103_2.jpg" alt="카나타를 일으키는 유이"><span class="badge"></span>
+ <div class="b" style="left:47.12%;top:-9.59%">일어나. 일어나라고.</div><span class="sfx" style="right:6%;bottom:8%">끄윽</span>
+</section>
+
+<section class="p "><img class="cand" data-k="C104" data-list="C104_8.jpg,C104_5.jpg,C104_6.jpg,C104_7.jpg,C104_3.jpg" src="img/C104_8.jpg" alt="철문으로 빠져나가는 둘"><span class="badge"></span><span class="sfx huge" style="right:6%;top:8%">쾅</span>
+</section>
+
+<section class="p small"><img class="cand" data-k="C105" data-list="C105_1.jpg,C105_2.jpg" src="img/C105_1.jpg" alt="문틈으로 뒤돌아보는 유이"><span class="badge"></span>
+</section>
+
+<section class="p g-long"><img class="cand" data-k="C106" data-list="C106_6.jpg,C106_5.jpg,C106_7.jpg,C106_8.jpg,C106_1.jpg" src="img/C106_6.jpg" alt="무릎 꿇는 유이 아빠">
+ <div class="b" style="left:43.32%;top:15.07%">그럼, 나중에 보지.</div><span class="badge"></span><span class="sfx soft" style="position:absolute;left:24.19%;top:27%;--z:1.15;color:#ff0000">사아아…</span>
+</section>
+
+<section class="p inset g-short"><img class="cand" data-k="C107" data-list="C107_1.jpg,C107_2.jpg" src="img/C107_1.jpg" alt="바닥에 눌린 유이 아빠 얼굴"><span class="badge"></span>
+ <span class="sfx" style="position:absolute;left:28.6%;top:27.16%;color:#7fd6ff">퍽</span>
+</section>
+
+<section class="p black small sq" aria-label="검은 칸"></section>
+
+<section class="p "><img class="cand" data-k="C109" data-list="C109_5.jpg,C109_4.jpg" src="img/C109_5.jpg" alt="카나타를 끌고 가는 유이"><span class="badge"></span><span class="sfx soft" style="position:absolute;left:67.8%;top:19.52%;color:#ffffff">헉, 헉, 헉</span>
+</section>
+
+<section class="p g-short"><img class="cand" data-k="C110" data-list="C110_2.jpg,C110_1.jpg" src="img/C110_2.jpg" alt="셔터 앞에서 멈춘 유이"><span class="badge"></span>
+</section>
+
+<section class="p "><img class="cand" data-k="C111" data-list="C111_1.jpg,C111_2.jpg" src="img/C111_1.jpg" alt="눈물이 떨어지는 유이"><span class="badge"></span>
+ <div class="b" style="left:16.47%;top:1.61%">...니가 왜.</div>
+ <div class="b" style="left:13.35%;top:13.6%">니가 왜 거기 서 있었냐고.</div>
+</section>
+
+<section class="p black tall g-long" aria-label="검은 여백"></section>
+
+<section class="p small"><img class="cand" data-k="C112" data-list="C112_7.jpg,C112_5.jpg,C112_6.jpg,C112_8.jpg,C112_3.jpg" src="img/C112_7.jpg" alt="눈을 문지르고 걷는 유이"><span class="badge"></span>
+ <div class="b" style="left:73.12%;top:-27.73%">…걸어. 멍청아.</div>
+</section>
+
+<section class="p inset"><img class="cand" data-k="C113" data-list="C113_3.jpg,C113_1.jpg" src="img/C113_3.jpg" alt="유이 어깨에 기댄 카나타"><span class="badge"></span>
+</section>
+
+
+<section class="p black tall g-xlong" aria-label="끝" style="flex-direction:column;gap:28px"><span style="color:#888;font-size:13px;letter-spacing:.2em;margin-top:40px">Red Kabukichō　1화 끝</span></section>
+
+<p class="end">— 1화 시안 · 끝 —</p>
+</main>
+<div class="bar">개발자 모드 · Esc 누르면 감상 모드<button id="onlyStar" type="button">★ <span id="sc">0</span>개만 보기</button><button id="cp" type="button">고른 번호·코멘트 복사</button></div>
+<script>
+document.querySelectorAll('.jt-t').forEach(el=>{let r=11;const rnd=()=>(r=(r*9301+49297)%233280)/233280;
+ for(let n=0;n<6;n++){const s=document.createElement('span');s.className='drip';const w=2+rnd()*4;s.style.cssText=`--w:${w.toFixed(1)}px;--h:${(40+rnd()*150)|0}px;--x:${(18+rnd()*62).toFixed(0)}%;--y:${(95+rnd()*3).toFixed(0)}%;--d:${(2.5+rnd()*5).toFixed(1)}s`;el.appendChild(s)}});
+
+const pick={};
+document.querySelectorAll('img.cand').forEach(im=>{const L=im.dataset.list.split(',');im.src='img/'+L[0]});
+
+const NK='ep1-notes';const notes=JSON.parse(localStorage.getItem(NK)||'{}');const saveN=()=>localStorage.setItem(NK,JSON.stringify(notes));
+const sc=document.getElementById('sc');const cnt=()=>{sc.textContent=Object.values(notes).filter(n=>n.s).length};
+document.querySelectorAll('img.cand').forEach(im=>{const k=im.dataset.k,sec=im.closest('section');
+ const st=document.createElement('button');st.type='button';st.className='star';st.textContent='★';st.title='이상한 컷 표시';sec.appendChild(st);
+ const nd=document.createElement('div');nd.className='note';const ta=document.createElement('textarea');ta.placeholder=k+' 어디가 이상한지 적어 주세요';nd.appendChild(ta);sec.after(nd);
+ const n=notes[k]||{};ta.value=n.c||'';
+ const paint=()=>{const on=!!(notes[k]&&notes[k].s);st.classList.toggle('on',on);sec.classList.toggle('starred',on);nd.classList.toggle('on',on);cnt()};paint();
+ st.addEventListener('click',e=>{e.stopPropagation();notes[k]=notes[k]||{};notes[k].s=!notes[k].s;saveN();paint();if(notes[k].s)ta.focus()});
+ ta.addEventListener('input',()=>{notes[k]=notes[k]||{s:true};notes[k].c=ta.value;saveN()})});
+document.getElementById('onlyStar').addEventListener('click',e=>{document.body.classList.toggle('only');e.currentTarget.classList.toggle('on')});
+
+const DK='ep1-del5';const del=JSON.parse(localStorage.getItem(DK)||'{}');
+[...document.querySelectorAll('main > section.p')].forEach((sec,idx)=>{const im=sec.querySelector('img.cand');const k=im?im.dataset.k:('여백'+idx);if(sec.getAttribute('aria-label')==='제목')return;
+ const b=document.createElement('button');b.type='button';b.className='del';b.textContent='🗑';b.title='이 컷 삭제';sec.appendChild(b);
+ const bar=document.createElement('div');bar.className='gonebar';bar.innerHTML='<span>'+k+' 삭제함</span>';const u=document.createElement('button');u.type='button';u.textContent='되돌리기';bar.appendChild(u);sec.before(bar);
+ const nd=sec.nextElementSibling&&sec.nextElementSibling.classList.contains('note')?sec.nextElementSibling:null;
+ const paint=()=>{const g=!!del[k];sec.classList.toggle('gone',g);bar.style.display=g?'flex':'none';if(nd)nd.style.display=g?'none':''};paint();
+ b.addEventListener('click',e=>{e.stopPropagation();del[k]=1;localStorage.setItem(DK,JSON.stringify(del));paint()});
+ u.addEventListener('click',()=>{delete del[k];localStorage.setItem(DK,JSON.stringify(del));paint()})});
+document.getElementById('cp').addEventListener('click',async e=>{let t=[...document.querySelectorAll('img.cand')].filter(im=>!del[im.dataset.k]).map(im=>im.dataset.k+' '+((pick[im.dataset.k]||0)+1)+'번').join(', ');
+ const s=[...document.querySelectorAll('img.cand')].map(im=>im.dataset.k).filter(k=>notes[k]&&notes[k].s).map(k=>'★'+k+' ('+((pick[k]||0)+1)+'번): '+(notes[k].c||'').trim());if(s.length)t+='\n\n'+s.join('\n');const dl=Object.keys(del);if(dl.length)t+='\n\n삭제: '+dl.join(', ');
+ try{await navigator.clipboard.writeText(t);e.target.textContent='복사됨'}catch{prompt('선택 목록',t)}});
+
+(()=>{const t=document.createElement('div');t.className='toast';document.body.appendChild(t);let n=0,last=0,tm;
+ document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#artEd,#bubBar,#sfxBar,button,input,select,.b,.sfx,.bar'))return;if(document.body.classList.contains('dev')&&e.target.closest('img.cand'))return;const now=Date.now();n=(now-last<500)?n+1:1;last=now;
+  if(n>=6){n=0;e.stopPropagation();e.preventDefault();const on=document.body.classList.toggle('dev');t.textContent=on?'개발자 모드 켜짐':'보기 모드';t.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>t.classList.remove('on'),1400)}},true)})();
+</script>
+<script>document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!(document.activeElement&&document.activeElement.isContentEditable)){setTimeout(()=>{if(!document.getElementById('artEd')?.classList.contains('on'))document.body.classList.remove('dev')},0)}});</script>
+<script src="art.js"></script>
+<script src="bub.js"></script>
+<script src="sfx.js"></script>
+<script src="all.js"></script>
+</body></html>
