@@ -20,7 +20,7 @@ body.dev #bubBar.on{display:flex}
 #bubBar button,#bubBar select{min-height:36px;min-width:36px;padding:0 8px;border-radius:7px;border:1px solid #555;background:#26222c;color:#eee;font:13px "Nanum Gothic";cursor:pointer}
 `;
 const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
-const KEY='ep1-bub10';const S=JSON.parse(localStorage.getItem(KEY)||'{}');const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
+const KEY='ep1-bub11';const S=JSON.parse(localStorage.getItem(KEY)||'{}');const save=()=>localStorage.setItem(KEY,JSON.stringify(S));
 const dev=()=>document.body.classList.contains('dev');
 const bar=document.createElement('div');bar.id='bubBar';
 bar.innerHTML=`<select class="ff">${FONTS.map(([n,v])=>`<option value='${v}'>${n}</option>`).join('')}</select><button data-a="sm">가−</button><button data-a="lg">가+</button><button data-a="bd"><b>굵게</b></button><button data-a="th">말→생각→독백</button><button data-a="rs">원래대로</button><button data-a="del">🗑</button><button data-a="x">✕</button>`;
